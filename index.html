@@ -173,6 +173,12 @@ main .wrap{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 .qrrow input{flex:1 1 260px;font-family:inherit;font-size:16px;margin:0}
 .qrrow button{min-height:50px;padding:0 20px;border-radius:14px;border:0;background:var(--red);color:#fff;font-size:19px}
 #qr{display:flex;justify-content:center}
+.qbox{text-align:center}
+.qurl{margin:8px 0 0;font-weight:700;word-break:break-all}
+.qbtn{min-height:50px;padding:0 22px;border-radius:14px;border:0;background:var(--red);color:#fff;font-size:19px;margin-top:10px}
+#qbig .box{width:min(720px,100%);text-align:center}
+#qbigImg{width:min(560px,100%,70vh);height:auto;image-rendering:pixelated;background:#fff;padding:14px;border-radius:14px;margin:0 auto;display:block}
+#qbig .qurl{font-size:20px}
 .move .row{margin:6px 0 4px}
 .mv-lead{margin:4px 0 8px;color:var(--soft)}
 .teach .mv{list-style:none;counter-reset:s;margin:8px 0 0;padding:0;display:grid;gap:10px}
@@ -186,15 +192,13 @@ main .wrap{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 </style>
 <section class="teach"><div class="wrap">
   <details>
-    <summary>선생님용 안내</summary>
+    <summary>선생님용 안내 · 접속 QR</summary>
     <div class="in">
-      <div><h3>QR 코드 만들기</h3>
-        <div class="qrrow">
-          <input id="qurl" class="txt" type="url" inputmode="url" placeholder="https:// 로 시작하는 이 페이지 주소" autocomplete="off" aria-label="페이지 주소">
-          <button id="qgo" type="button">QR 만들기</button>
-        </div>
-        <p id="qmsg" class="hint" role="status" style="text-align:start;margin-top:6px"></p>
+      <div class="qbox"><h3>접속 QR 코드</h3>
         <div id="qr"></div>
+        <p class="qurl">https://oyuledu.github.io/duksan4cut/</p>
+        <button id="qbigBtn" class="qbtn" type="button">QR 크게 보기</button>
+        <p class="tx">QR 이미지를 길게 눌러 저장하거나, "QR 크게 보기"를 눌러 교실 화면에 띄워 사용할 수 있습니다.</p>
       </div>
       <div><h3>사진 저장 안내</h3>
         <p class="tx">교육청 개인정보 보호 매뉴얼에 따라 사진은 서버나 외부 저장소에 저장하지 않습니다. 촬영과 합성은 태블릿 안에서만 이루어지며, 사진은 저장한 태블릿에만 남습니다. 같은 이유로 QR로 사진을 내려받는 기능은 넣지 않았습니다.</p>
@@ -213,13 +217,13 @@ main .wrap{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
       <div><h3>참고</h3>
         <ul>
           <li id="modeNote"></li>
-          <li>고른 학년·반과 꾸미기 설정은 태블릿마다 저장됩니다. 다른 반이 사용할 때는 "우리 반"만 바꾸면 됩니다.</li>
+          <li>고른 학년·반과 꾸미기 설정은 태블릿마다 저장됩니다.</li>
           <li>뽀샤시 보정은 피부를 부드럽고 밝게 하는 기능만 있으며, 얼굴형을 바꾸는 보정은 넣지 않았습니다.</li>
         </ul>
       </div>
     </div>
   </details>
-  <p class="credit">덕산네컷 v1.1 · 2026. 12. 14.<br>주오율 | iamoyul@goedu.kr<br>부천덕산초등학교 · 경기도 부천시 오정구 오정로252번길 91</p>
+  <p class="credit">덕산네컷 v1.3 · 2026. 12. 14.<br>주오율 | iamoyul@goedu.kr<br>부천덕산초등학교 · 경기도 부천시 오정구 오정로252번길 91</p>
 </div></section>
 
 <style>
@@ -264,6 +268,15 @@ main .wrap{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
     <label class="zm">작게<input type="range" id="adZ" min="1" max="2.5" step="0.01" value="1" aria-label="크기">크게</label>
     <button class="bt" id="adR" type="button">처음 위치로</button>
     <button class="bt main" id="adOk" type="button">다 됐어요</button>
+  </div>
+</div>
+
+<div class="ov" id="qbig" role="dialog" aria-modal="true" aria-labelledby="qbT">
+  <div class="box">
+    <h2 id="qbT">태블릿으로 찍어서 덕산네컷에 들어와요</h2>
+    <img id="qbigImg" alt="덕산네컷 접속 QR 코드">
+    <p class="qurl">https://oyuledu.github.io/duksan4cut/</p>
+    <button class="bt" id="qbX" type="button">닫기</button>
   </div>
 </div>
 
@@ -2736,7 +2749,7 @@ function setMode(){
   $('timerBox').hidden=!LIVE;
   $('hint').textContent=LIVE?'빨간 버튼을 누르면 화면에 내 얼굴이 나오고, '+S.timer+'초를 센 뒤 자동으로 찰칵! 칸을 누르면 그 칸만 다시 찍어요.':'칸이나 빨간 버튼을 누르면 카메라 앱이 열려요. 카메라 앱 사진은 칸과 모양이 달라 위아래나 양옆이 잘려요. 찍고 나면 나오는 위치 맞추기에서 얼굴을 가운데로 옮겨 주세요. 카메라 앱의 타이머(3초)를 켜면 혼자서도 찍을 수 있어요.';
   $('step2').innerHTML=LIVE?'<b>2. 찍기</b>빨간 버튼을 누르고 화면을 보며 포즈! 숫자를 세고 나면 찰칵 찍혀요.':'<b>2. 찍기</b>빨간 버튼을 누르면 카메라 앱이 열려요. 찍고 "사진 사용"을 누른 뒤, 위치 맞추기에서 손가락으로 끌어 얼굴을 칸 가운데에 맞춰요.';
-  $('modeNote').textContent=LIVE?'현재 화면 안 카메라와 카운트다운 자동 촬영으로 작동합니다.':'현재 주소에서는 보안 정책상 화면 안 카메라를 쓸 수 없어 기본 카메라 앱으로 촬영합니다. GitHub Pages 등 일반 웹 주소로 열면 카운트다운 자동 촬영이 됩니다.';
+  $('modeNote').textContent=LIVE?'현재 화면 안 카메라와 카운트다운 자동 촬영으로 작동합니다.':'현재 주소에서는 보안 정책상 화면 안 카메라를 쓸 수 없어 기본 카메라 앱으로 촬영합니다. https://oyuledu.github.io/duksan4cut/ 주소로 열면 카운트다운 자동 촬영이 됩니다.';
   $('shCam').textContent=LIVE?'이 칸만 다시 찍기':'카메라로 찍기';
   update();
 }
@@ -2867,17 +2880,15 @@ $('dl').addEventListener('click',()=>{
     try{await dl.save({filename:fname(),data:bl});}catch(e){}
   },'image/jpeg',.92);
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();done.classList.remove('on');if(adj.classList.contains('on'))closeAdj();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('qbig').classList.remove('on');closeSheet();done.classList.remove('on');if(adj.classList.contains('on'))closeAdj();}});
 
-/* teacher QR */
-if(!FRAMED&&/^https:/.test(location.href))$('qurl').value=location.href.split('#')[0];
-$('qgo').addEventListener('click',()=>{
-  const v=$('qurl').value.trim(),box=$('qr');
-  if(!/^https:\/\/\S+$/.test(v)){$('qmsg').textContent='https:// 로 시작하는 주소를 입력해 주세요.';return;}
-  try{const q=qrcode(0,'M');q.addData(v);q.make();const im=new Image();im.alt='덕산네컷 접속 QR 코드';im.src=q.createDataURL(10,2);box.innerHTML='';box.appendChild(im);
-    $('qmsg').textContent='QR 이미지를 길게 눌러 저장하거나 화면에 띄워 사용할 수 있습니다.';}
-  catch(e){$('qmsg').textContent='QR을 만들지 못했습니다. 주소를 확인해 주세요.';}
-});
+/* teacher QR (fixed site address) */
+const SITE='https://oyuledu.github.io/duksan4cut/';
+try{const q=qrcode(0,'M');q.addData(SITE);q.make();const src=q.createDataURL(10,2);
+  const im=new Image();im.alt='덕산네컷 접속 QR 코드';im.src=src;$('qr').appendChild(im);$('qbigImg').src=src;}catch(e){}
+$('qbigBtn').addEventListener('click',()=>{$('qbig').classList.add('on');$('qbX').focus();});
+$('qbX').addEventListener('click',()=>$('qbig').classList.remove('on'));
+$('qbig').addEventListener('click',e=>{if(e.target===$('qbig'))$('qbig').classList.remove('on');});
 
 setMode();draw();
 if(document.fonts&&document.fonts.load)document.fonts.load('40px Jua').then(()=>draw()).catch(()=>{});
