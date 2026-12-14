@@ -196,9 +196,9 @@ main .wrap{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 </style>
 <section class="teach"><div class="wrap">
   <details>
-    <summary>선생님용 안내 · 접속 QR</summary>
+    <summary>선생님용 안내 · 태블릿·휴대전화 접속 QR</summary>
     <div class="in">
-      <div class="qbox"><h3>접속 QR 코드</h3>
+      <div class="qbox"><h3>태블릿·휴대전화로 덕산네컷에 들어가는 QR</h3>
         <div id="qr"></div>
         <p class="qurl">https://oyuledu.github.io/duksan4cut/</p>
         <button id="qbigBtn" class="qbtn" type="button">QR 크게 보기</button>
@@ -228,14 +228,13 @@ main .wrap{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
       </div>
       <div><h3>참고</h3>
         <ul>
-          <li id="modeNote"></li>
           <li>고른 학년·반과 꾸미기 설정은 기기마다 저장됩니다.</li>
           <li>뽀샤시 보정은 피부를 부드럽고 밝게 하는 기능만 있으며, 얼굴형을 바꾸는 보정은 넣지 않았습니다.</li>
         </ul>
       </div>
     </div>
   </details>
-  <p class="credit">덕산네컷 v1.7 · 2026. 12. 14.<br>주오율 | iamoyul@goedu.kr<br>부천덕산초등학교 · 경기도 부천시 오정구 오정로252번길 91</p>
+  <p class="credit">덕산네컷 v1.9 · 2026. 12. 14.<br>주오율 | iamoyul@goedu.kr<br>부천덕산초등학교 · 경기도 부천시 오정구 오정로252번길 91</p>
 </div></section>
 
 <style>
@@ -2764,7 +2763,6 @@ function setMode(){
   $('timerBox').hidden=!LIVE;
   $('hint').textContent=LIVE?'빨간 버튼을 누르면 화면에 내 얼굴이 나오고, '+S.timer+'초를 센 뒤 자동으로 찰칵! 칸을 누르면 그 칸만 다시 찍어요.':'칸이나 빨간 버튼을 누르면 카메라 앱이 열려요. 카메라 앱 사진은 칸과 모양이 달라 위아래나 양옆이 잘려요. 찍고 나면 나오는 위치 맞추기에서 얼굴을 가운데로 옮겨 주세요. 카메라 앱의 타이머(3초)를 켜면 혼자서도 찍을 수 있어요.';
   $('step2').innerHTML=LIVE?'<b>2. 찍기</b>빨간 버튼을 누르고 화면을 보며 포즈! 숫자를 세고 나면 찰칵 찍혀요.':'<b>2. 찍기</b>빨간 버튼을 누르면 카메라 앱이 열려요. 찍고 "사진 사용"을 누른 뒤, 위치 맞추기에서 손가락으로 끌어 얼굴을 칸 가운데에 맞춰요.';
-  $('modeNote').textContent=LIVE?'현재 화면 안 카메라와 카운트다운 자동 촬영으로 작동합니다.':'현재 주소에서는 보안 정책상 화면 안 카메라를 쓸 수 없어 기본 카메라 앱으로 촬영합니다. https://oyuledu.github.io/duksan4cut/ 주소로 열면 카운트다운 자동 촬영이 됩니다.';
   $('shCam').textContent=LIVE?'이 칸만 다시 찍기':'카메라로 찍기';
   update();
 }
